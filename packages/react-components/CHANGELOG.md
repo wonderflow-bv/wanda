@@ -1,5 +1,15 @@
 # @wonderflow/react-components
 
+## 17.7.0
+
+### Minor Changes
+
+- 4fd5004: improve product card ux; add shop icon
+
+### Patch Changes
+
+- 4fd5004: add shop icon
+
 ## 17.6.0
 
 ### Minor Changes

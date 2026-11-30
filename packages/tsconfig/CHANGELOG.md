@@ -1,5 +1,11 @@
 # tsconfig
 
+## 10.0.4
+
+### Patch Changes
+
+- 4fd5004: add shop icon
+
 ## 10.0.3
 
 ### Patch Changes
