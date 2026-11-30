@@ -79,6 +79,24 @@
     overflow: hidden;
   }
 
+  @media (hover: hover) {
+    .Card [data-inner-element='ProductCard-KpisToggle'] {
+      opacity: 0%;
+      transition: opacity token(--duration-100) token(--easing-standard);
+    }
+
+    .Card:hover [data-inner-element='ProductCard-KpisToggle'],
+    .Card [data-inner-element='ProductCard-KpisToggle']:focus-visible {
+      opacity: 100%;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .Card [data-inner-element='ProductCard-KpisToggle'] {
+        transition: none;
+      }
+    }
+  }
+
   .OverlayActions {
     background-color: var(--global-background);
     inset: 0;
