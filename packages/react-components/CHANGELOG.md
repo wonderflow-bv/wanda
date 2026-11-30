@@ -1,5 +1,11 @@
 # @wonderflow/react-components
 
+## 17.7.1
+
+### Patch Changes
+
+- 9db9e8f: minor ui fix on product card
+
 ## 17.7.0
 
 ### Minor Changes
