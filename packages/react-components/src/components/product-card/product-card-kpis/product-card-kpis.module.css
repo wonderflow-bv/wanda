@@ -56,7 +56,10 @@
     color: var(--dimmed-5);
     font-weight: token(--wds-font-weight-regular);
     letter-spacing: token(--wds-letter-spacing-14);
-    margin-top: token(--space-8);
-    padding: 0;
+
+    /* The padding gives the hover background some room; the negative margins cancel it so the label doesn't move. */
+    margin-block: calc(token(--space-8) - token(--space-4)) calc(token(--space-4) * -1);
+    margin-inline: calc(token(--space-8) * -1);
+    padding: token(--space-4) token(--space-8);
   }
 }

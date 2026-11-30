@@ -3,6 +3,10 @@ import "../src/core.css";
 import "./overrides.css";
 import pkg from '../package.json'
 
+// The themes addon calls `onChange` only when a theme is picked. Without this, the preview has no `data-theme` on first load
+// and `@wonderflow/themes` falls back to the OS `prefers-color-scheme`.
+document.documentElement.dataset.theme = "light";
+
 export const parameters = {
   breakpoints: {
     breakpointNames: {
@@ -71,8 +75,8 @@ export const parameters = {
         name: "auto",
         color: "linear-gradient(to bottom right, lightgray 50%, black 50.1%)",
       },
-      { name: "light", color: "lightgray" },
-      { name: "dark", color: "black", default: true },
+      { name: "light", color: "lightgray", default: true },
+      { name: "dark", color: "black" },
     ],
     onChange: (theme) => {
       const iframeDocument = document.querySelector("#storybook-preview-iframe")
