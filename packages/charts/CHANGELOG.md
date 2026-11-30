@@ -1,5 +1,11 @@
 # @wonderflow/charts
 
+## 17.7.0
+
+### Patch Changes
+
+- 4fd5004: add shop icon
+
 ## 17.6.0
 
 ## 17.5.1

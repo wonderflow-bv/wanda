@@ -1,5 +1,13 @@
 # @wonderflow/config
 
+## 17.7.0
+
+### Patch Changes
+
+- 4fd5004: add shop icon
+- Updated dependencies [4fd5004]
+  - @wonderflow/tokens@17.7.0
+
 ## 17.6.0
 
 ### Patch Changes
