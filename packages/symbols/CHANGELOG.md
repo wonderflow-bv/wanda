@@ -1,5 +1,11 @@
 # @wonderflow/symbols
 
+## 17.8.0
+
+### Minor Changes
+
+- 951ddcb: add box-alt icon
+
 ## 17.7.1
 
 ## 17.7.0

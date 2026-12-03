@@ -1,5 +1,7 @@
 # @wonderflow/react-components
 
+## 17.8.0
+
 ## 17.7.1
 
 ### Patch Changes
