@@ -9,10 +9,10 @@
     font-weight: token(--wds-font-weight-semibold);
     color: var(--dimmed-6);
     user-select: none;
+  }
 
-    [data-menu-group-dimension='small'] > & {
-      font-size: token(--wds-font-size-14);
-    }
+  .MenuGroup[data-menu-group-dimension='small'] > .Header {
+    font-size: token(--wds-font-size-14);
   }
 
   .HeaderList,
