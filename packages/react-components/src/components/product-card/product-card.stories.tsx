@@ -1,7 +1,5 @@
 import { ComponentMeta, ComponentStory } from '@storybook/react';
-import {
-  ComponentProps, useEffect, useRef, useState,
-} from 'react';
+import { ComponentProps, useRef, useState } from 'react';
 
 import {
   Button,
@@ -159,21 +157,25 @@ WithoutTopBar.args = {
   badge: undefined,
 };
 
-export const WithSourceLabelOnly = Template.bind({});
-WithSourceLabelOnly.args = {
-  sourceIcon: undefined,
-  badge: undefined,
+// Badge
+
+export const WithCustomBadge = Template.bind({});
+WithCustomBadge.args = {
+  badge: 'Featured',
+  badgeColor: 'indigo',
+};
+WithCustomBadge.argTypes = {
+  badge: { control: { type: 'text' } },
+  badgeColor: {
+    options: ['blue', 'cyan', 'dipsy', 'gray', 'green', 'indigo', 'magenta', 'mint', 'purple', 'red', 'salmon', 'violet', 'yellow'],
+    control: { type: 'select' },
+  },
+};
+WithCustomBadge.parameters = {
+  controls: { include: ['badge', 'badgeColor'] },
 };
 
 // Content
-
-export const WithFewKpis = Template.bind({});
-WithFewKpis.args = {
-  ...NoKpis,
-  rating: 4.3,
-  feedbackCount: 123,
-  sentiment: 0.54,
-};
 
 export const WithDescription = Template.bind({});
 WithDescription.args = {
@@ -190,11 +192,6 @@ WithDescription.args = {
 };
 
 // Interactions
-
-export const Clickable = Template.bind({});
-Clickable.args = {
-  onClick: () => console.log('pressed'),
-};
 
 export const WithOverlayActions = Template.bind({});
 WithOverlayActions.args = {
@@ -219,32 +216,6 @@ const ExpandableCard = (args: ComponentProps<typeof ProductCard>) => {
   };
 
   return <ProductCard {...args} {...kpis} onExpandedChange={handleExpandedChange} />;
-};
-
-// Same as above, but the extra KPIs arrive after a fake network request, and are dropped as soon as the card collapses.
-const AsyncExpandableCard = (args: ComponentProps<typeof ProductCard>) => {
-  const [kpis, setKpis] = useState(InitialKpis);
-  const timeout = useRef<ReturnType<typeof setTimeout>>();
-
-  useEffect(() => () => clearTimeout(timeout.current), []);
-
-  const handleExpandedChange = (expanded: boolean) => {
-    clearTimeout(timeout.current);
-
-    if (expanded) timeout.current = setTimeout(() => setKpis({ ...InitialKpis, ...ExtraKpis }), 800);
-    else setKpis(InitialKpis);
-  };
-
-  return <ProductCard {...args} {...kpis} onExpandedChange={handleExpandedChange} />;
-};
-
-export const ExpandableKpisAsync: ComponentStory<typeof ProductCard> = args => (
-  <div style={{ width: '272px' }}><AsyncExpandableCard {...args} /></div>
-);
-
-ExpandableKpisAsync.args = {
-  kpiItems: 2,
-  expandable: true,
 };
 
 export const ExpandableKpis: ComponentStory<typeof ProductCard> = args => (

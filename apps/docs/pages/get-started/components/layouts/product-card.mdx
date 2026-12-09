@@ -38,6 +38,8 @@ ProductCard is a variant of the Card component that displays product information
   feedbackCount={123}
   sentiment={0.51}
   footer="27 Apr 2023"
+  badge="New"
+  badgeColor="indigo"
   />
   </Stack>
 </LiveArea>
@@ -72,7 +74,7 @@ The product Card is most often used inside the main content area. Cards in a gri
 
 ### Top bar
 When `sourceLabel` is set, the card shows a top bar with the name (and optionally the logo, via `sourceIcon`) of the marketplace the product comes from.
-A `badge` (e.g. "New") can be displayed over the top-right corner of the cover.
+A `badge` (e.g. "New") can be displayed over the top-right corner of the cover. Use `badgeColor` to choose a [Chip color](../widgets/chip); the default is `yellow`.
 
 ### Media
 Card images are specifically designed to maintain the aspect ratio while filling the width of the card.
@@ -126,6 +128,14 @@ We recommended showing a maximum of three KPIs.
       default: false,
       required: false,
       description: "Set a label displayed as a badge over the top-right corner of the cover.",
+    },
+    {
+      name: "badgeColor",
+      type: "enum",
+      typeValue: "ChipProps['color']",
+      default: "yellow",
+      required: false,
+      description: "Set the badge color using the Chip palette.",
     },
     {
       name: "bordered",

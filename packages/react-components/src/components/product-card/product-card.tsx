@@ -8,6 +8,7 @@ import { mergeRefs } from 'react-merge-refs';
 import {
   AspectRatio,
   Chip,
+  ChipProps,
   Elevator,
   Separator,
   Skeleton,
@@ -64,6 +65,12 @@ export type ProductCardProps = PropsWithClass<PropsWithChildren<{
    * It is not displayed while loading.
    */
   badge?: string;
+  /**
+   * Set the badge color using the Chip palette.
+   *
+   * @default 'yellow'
+   */
+  badgeColor?: ChipProps['color'];
 }>>
 & Pick<ProductCardMediaProps, 'ratio' | 'source'>
 & Pick<ProductCardHeaderProps, 'title' | 'titleRows' | 'subtitle' | 'description' | 'descriptionRows'>
@@ -140,6 +147,7 @@ export const ProductCard = forwardRef(({
   sourceLabel,
   sourceIcon,
   badge,
+  badgeColor = 'yellow',
   isLoading = false,
   className,
   style,
@@ -305,7 +313,7 @@ export const ProductCard = forwardRef(({
             )}
 
           {badge && !isLoading && (
-            <Chip color="yellow" className={styles.Badge} data-inner-element="ProductCard-Badge">
+            <Chip color={badgeColor} className={styles.Badge} data-inner-element="ProductCard-Badge">
               {badge}
             </Chip>
           )}

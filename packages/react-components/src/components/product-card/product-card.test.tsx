@@ -142,15 +142,15 @@ describe('<ProductCard>', () => {
     expect(screen.getByAltText('logo')).toBeDefined();
   });
 
-  test('it should render the badge over the cover and not while loading', () => {
+  test('it should render the badge in the default or specified color and hide it while loading', () => {
     const { container, rerender } = render(<ProductCard title="title" source={SourceImages} badge="New" />);
     const badge = () => container.querySelector('[data-inner-element="ProductCard-Badge"]');
 
-    expect(badge()).not.toBeNull();
+    expect(badge()?.getAttribute('data-chip-color')).toBe('yellow');
     expect(screen.getByText('New')).toBeDefined();
 
-    rerender(<ProductCard title="title" badge="New" />);
-    expect(badge()).not.toBeNull();
+    rerender(<ProductCard title="title" badge="New" badgeColor="indigo" />);
+    expect(badge()?.getAttribute('data-chip-color')).toBe('indigo');
 
     rerender(<ProductCard title="title" source={SourceImages} badge="New" isLoading />);
     expect(badge()).toBeNull();
