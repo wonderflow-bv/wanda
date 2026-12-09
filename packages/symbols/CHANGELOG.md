@@ -1,5 +1,7 @@
 # @wonderflow/symbols
 
+## 17.9.0
+
 ## 17.8.0
 
 ### Minor Changes
