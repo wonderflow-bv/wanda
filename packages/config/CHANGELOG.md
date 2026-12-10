@@ -1,5 +1,11 @@
 # @wonderflow/config
 
+## 17.10.0
+
+### Patch Changes
+
+- @wonderflow/tokens@17.10.0
+
 ## 17.9.0
 
 ### Patch Changes
