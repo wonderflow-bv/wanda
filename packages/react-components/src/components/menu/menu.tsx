@@ -23,6 +23,7 @@ import { RovingTabIndexProvider } from 'react-roving-tabindex';
 import { Elevator, Polymorphic, Stack } from '@/components';
 
 import * as styles from './menu.module.css';
+import { MenuGroup } from './menu-group/menu-group';
 import { MenuItem, MenuItemProps } from './menu-item/menu-item';
 import { MenuItemCheckbox, MenuItemCheckboxProps } from './menu-item/menu-item-checkbox';
 import { MenuSeparator } from './menu-separator/menu-separator';
@@ -48,6 +49,7 @@ type MenuComponent = ForwardRefExoticComponent<MenuProps> & {
   Polymorphic.OwnProps<typeof MenuItemCheckbox> & MenuItemCheckboxProps
   >;
   Separator: typeof MenuSeparator;
+  Group: typeof MenuGroup;
 }
 
 export const Menu = forwardRef<HTMLUListElement, MenuProps>(({
@@ -86,3 +88,4 @@ Menu.displayName = 'Menu';
 Menu.Item = MenuItem;
 Menu.ItemCheckbox = MenuItemCheckbox;
 Menu.Separator = MenuSeparator;
+Menu.Group = MenuGroup;

@@ -1,0 +1,36 @@
+@layer components {
+  .MenuGroup {
+    display: block;
+  }
+
+  /* Static heading: same type as Menu.Item, without hover or focus. */
+  .Header {
+    font-size: token(--wds-font-size-16);
+    font-weight: token(--wds-font-weight-semibold);
+    color: var(--dimmed-6);
+    user-select: none;
+  }
+
+  .MenuGroup[data-menu-group-dimension='small'] > .Header {
+    font-size: token(--wds-font-size-14);
+  }
+
+  .HeaderList,
+  .Items {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Items sit one step in from the heading. */
+  .Items {
+    padding-inline-start: token(--space-16);
+  }
+
+  .Chevron {
+    flex-shrink: 0;
+    align-self: center;
+  }
+}

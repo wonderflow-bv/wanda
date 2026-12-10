@@ -18,6 +18,8 @@
 
 export type { MenuProps } from './menu';
 export { Menu } from './menu';
+export type { MenuGroupProps } from './menu-group/menu-group';
+export { MenuGroup } from './menu-group/menu-group';
 export type { MenuItemProps } from './menu-item/menu-item';
 export { MenuItem } from './menu-item/menu-item';
 export type { MenuItemCheckboxProps } from './menu-item/menu-item-checkbox';

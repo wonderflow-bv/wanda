@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 
 import { Chip, Text } from '../..';
 import { Menu } from './menu';
+import { MenuGroup } from './menu-group/menu-group';
 
 const story: ComponentMeta<typeof Menu> = {
   title: 'Navigation/Menu',
@@ -85,3 +86,71 @@ const LinksTemplate: ComponentStory<typeof Menu> = args => (
 );
 
 export const AsLink = LinksTemplate.bind({});
+
+const WithGroupsTemplate: ComponentStory<typeof Menu> = args => (
+  <Menu {...args}>
+    <Menu.Group label="Workspace">
+      <Menu.Item value="spaces" icon="space">Spaces</Menu.Item>
+      <Menu.Item value="artifacts" icon="cards">Artifacts</Menu.Item>
+    </Menu.Group>
+    <Menu.Separator />
+    <Menu.Group label="Account settings">
+      <Menu.Item value="users" icon="user">Users</Menu.Item>
+      <Menu.Item value="notifications" icon="bell">Notifications</Menu.Item>
+    </Menu.Group>
+  </Menu>
+);
+
+export const WithGroups = WithGroupsTemplate.bind({});
+
+const WithCollapsibleGroupsTemplate: ComponentStory<typeof Menu> = args => (
+  <Menu {...args}>
+    <Menu.Group
+      collapsible
+      label="KPIs fields"
+      subtext="To access more KPI fields, update your KPI configuration in the catalog view."
+    >
+      <Menu.Item value="votes-count" icon="bar-chart">Votes count</Menu.Item>
+      <Menu.Item value="votes-rating" icon="star">Votes rating</Menu.Item>
+    </Menu.Group>
+    <Menu.Group collapsible defaultOpen={false} label="Card fields">
+      <Menu.Item value="brand">Brand</Menu.Item>
+      <Menu.Item value="category">Category</Menu.Item>
+    </Menu.Group>
+  </Menu>
+);
+
+export const WithCollapsibleGroups = WithCollapsibleGroupsTemplate.bind({});
+
+const GroupPlaygroundTemplate: ComponentStory<typeof MenuGroup> = args => (
+  <Menu style={{ maxWidth: '360px' }}>
+    <MenuGroup {...args}>
+      <Menu.Item value="spaces" icon="space">Spaces</Menu.Item>
+      <Menu.Item value="artifacts" icon="cards">Artifacts</Menu.Item>
+    </MenuGroup>
+    <MenuGroup {...args} label="Card fields" subtext={undefined} icon={undefined}>
+      <Menu.Item value="brand">Brand</Menu.Item>
+      <Menu.Item value="category">Category</Menu.Item>
+    </MenuGroup>
+  </Menu>
+);
+
+export const GroupPlayground = GroupPlaygroundTemplate.bind({});
+GroupPlayground.args = {
+  label: 'Workspace',
+  subtext: 'Optional supporting text under the heading',
+  icon: undefined,
+  dimension: 'regular',
+  collapsible: false,
+  defaultOpen: true,
+};
+GroupPlayground.argTypes = {
+  label: { control: 'text' },
+  subtext: { control: 'text' },
+  icon: { control: 'select', options: [undefined, 'space', 'cards', 'user', 'bell', 'star'] },
+  dimension: { control: 'inline-radio', options: ['regular', 'small'] },
+  collapsible: { control: 'boolean' },
+  defaultOpen: { control: 'boolean' },
+  open: { table: { disable: true } },
+  onOpenChange: { action: 'onOpenChange' },
+};
