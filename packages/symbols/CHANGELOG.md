@@ -1,5 +1,11 @@
 # @wonderflow/symbols
 
+## 17.10.0
+
+### Minor Changes
+
+- 3d0f721: add space and cards icons; add Menu.Group to give a group of menu items a heading (optional subtext, icon, size and collapsible behaviour)
+
 ## 17.9.0
 
 ## 17.8.0
