@@ -1,5 +1,11 @@
 # @wonderflow/react-components
 
+## 17.9.0
+
+### Minor Changes
+
+- a40843f: added badgeColor param in productCard
+
 ## 17.8.0
 
 ## 17.7.1
